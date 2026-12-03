@@ -4,20 +4,48 @@
   <meta data-page-node-id="hzbFLp3kAzMaGRCSbCFSRO" name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-page-node-id="6UMkYxEHYgEnGAKt0JWRjN" data-pnid-children="PhH6R1lEwvkIPxx15GmzzA">Maoqing Zhang — Personal Homepage</title>
   <meta data-page-node-id="OFrCHjF8nkqisL9jL6ulbR" name="description" content="Maoqing Zhang's personal homepage: AI systems evaluation, computer vision, and computational spectral imaging.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
   <link data-page-node-id="ZH3CrpC3wAM7I8DSe4FSeL" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23222222'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='25' text-anchor='middle' fill='white'%3EMZ%3C/text%3E%3C/svg%3E">
   <style data-page-node-id="hBoqQoBwqxJcjtLqXumqD5" data-pnid-children="IpigG4BkVySWHuwmdjopUB">
     :root {
+      color-scheme: light;
+      --bg: #fff;
       --text: #222;
       --muted: #666;
       --link: #2457a6;
       --line: #ddd;
       --soft: #f7f7f7;
+      --border: #e7e7e7;
+      --photo-border: #e4e4e4;
+      --hover: #ededed;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #14161a;
+      --text: #e6e8eb;
+      --muted: #9aa2ad;
+      --link: #8ab4f8;
+      --line: #343942;
+      --soft: #1d2026;
+      --border: #343942;
+      --photo-border: #343942;
+      --hover: #292d35;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body {
       margin: 0;
-      background: #fff;
+      background: var(--bg);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       font-size: 16px;
@@ -31,9 +59,26 @@
     header { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
     .header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 30px; }
     h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; }
+    .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
     nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; }
     nav a { color: var(--text); }
     nav a:hover { color: var(--link); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--soft); color: var(--text); font: inherit; font-size: 13px;
+      line-height: 1; cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .theme-toggle svg {
+      width: 15px; height: 15px; fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
     .subtitle { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
 
     main section { margin-top: 42px; }
@@ -51,7 +96,7 @@
 
     .profile { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 34px; align-items: start; }
     .profile-photo { margin: 0; }
-    .profile-photo img { display: block; width: 180px; height: auto; border: 1px solid #e4e4e4; }
+    .profile-photo img { display: block; width: 180px; height: auto; border: 1px solid var(--photo-border); }
     .profile-main p { max-width: 720px; }
     .links { margin-top: 18px; line-height: 1.9; }
 
@@ -62,13 +107,13 @@
     .updates li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; margin: 10px 0; }
     .updates time { color: var(--muted); font-size: 14px; }
 
-    .experience-list { border-top: 1px solid #eee; }
+    .experience-list { border-top: 1px solid var(--border); }
     .experience-item {
       display: grid;
       grid-template-columns: 155px minmax(0, 1fr);
       gap: 24px;
       padding: 17px 0;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid var(--border);
     }
     .experience-year { color: var(--muted); font-size: 14px; padding-top: 2px; }
     .experience-org { margin-top: 3px; color: var(--link); font-size: 14px; }
@@ -90,7 +135,7 @@
     .pub-venue { margin-top: 3px; color: var(--muted); font-size: 14px; font-style: italic; }
     .pub-links { margin-top: 5px; font-size: 13px; }
 
-    .contact-box { padding: 18px 20px; background: var(--soft); border: 1px solid #e7e7e7; }
+    .contact-box { padding: 18px 20px; background: var(--soft); border: 1px solid var(--border); }
     .contact-box p { margin-bottom: 7px; }
     footer {
       margin-top: 48px;
@@ -107,7 +152,8 @@
       .page { padding: 26px 20px 38px; }
       .header-row { display: block; }
       h1 { font-size: 29px; }
-      nav { margin-top: 15px; gap: 16px; }
+      .header-actions { margin-top: 15px; gap: 14px 16px; }
+      nav { gap: 16px; }
       .profile { grid-template-columns: 1fr; gap: 24px; }
       .profile-photo img { width: 150px; }
       .experience-item { grid-template-columns: 1fr; gap: 5px; }
@@ -121,13 +167,20 @@
     <header data-page-node-id="8hzo3DMpg77Cq1TjlmGjCe">
       <div data-page-node-id="z9phEbBQpm5ltkeSqxe5tC" class="header-row">
         <h1 data-page-node-id="j7YWWpqd3zEuJamxKVfwYe">Maoqing Zhang</h1>
-        <nav data-page-node-id="tYByEXEjTNdbeC0HqD49aX" aria-label="Main navigation">
-          <a data-page-node-id="OBSnoqRFQelRrkGS3EYnCK" href="#about">About</a>
-          <a data-page-node-id="09FnMVcKa6vXLn7KRVElZr" href="#research">Research</a>
-          <a data-page-node-id="gABX7R3VhzxQI7OA81WPUH" href="#experience">Experience</a>
-          <a data-page-node-id="NPoJy5FZwiPv501TciBqeV" href="#publications">Publications</a>
-          <a data-page-node-id="QbBKoEKK1cQveybEvoGu6u" href="#contact">Contact</a>
-        </nav>
+        <div class="header-actions">
+          <nav data-page-node-id="tYByEXEjTNdbeC0HqD49aX" aria-label="Main navigation">
+            <a data-page-node-id="OBSnoqRFQelRrkGS3EYnCK" href="#about">About</a>
+            <a data-page-node-id="09FnMVcKa6vXLn7KRVElZr" href="#research">Research</a>
+            <a data-page-node-id="gABX7R3VhzxQI7OA81WPUH" href="#experience">Experience</a>
+            <a data-page-node-id="NPoJy5FZwiPv501TciBqeV" href="#publications">Publications</a>
+            <a data-page-node-id="QbBKoEKK1cQveybEvoGu6u" href="#contact">Contact</a>
+          </nav>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <span class="theme-label">Dark</span>
+          </button>
+        </div>
       </div>
       <p data-page-node-id="qxv8Cpq9Q0TmnqZPKjD2C0" class="subtitle">Researcher · AI Systems Benchmarking · LLM Inference Evaluation</p>
     </header>
@@ -274,5 +327,41 @@
     </footer>
   </div>
 
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme-toggle');
+      if (!button) return;
+      var label = button.querySelector('.theme-label');
 
+      function sync() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        var text = dark ? 'Switch to light theme' : 'Switch to dark theme';
+        button.setAttribute('aria-label', text);
+        button.setAttribute('title', text);
+        if (label) label.textContent = dark ? 'Light' : 'Dark';
+      }
+
+      sync();
+      button.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+
+      if (window.matchMedia) {
+        var query = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSystemChange = function (event) {
+          var saved = null;
+          try { saved = localStorage.getItem('theme'); } catch (e) {}
+          if (saved === 'dark' || saved === 'light') return;
+          root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+          sync();
+        };
+        if (query.addEventListener) query.addEventListener('change', onSystemChange);
+        else if (query.addListener) query.addListener(onSystemChange);
+      }
+    })();
+  </script>
 </body></html>
